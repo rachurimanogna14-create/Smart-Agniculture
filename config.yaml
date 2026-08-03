@@ -1,0 +1,40 @@
+data:
+  raw_path: "data/agri_data.csv"
+  n_samples: 5000
+  random_seed: 42
+  crops:
+    - "Wheat"
+    - "Rice"
+    - "Maize"
+    - "Cotton"
+    - "Sugarcane"
+
+training:
+  test_size: 0.2
+  random_seed: 42
+  target_column: "yield_kg_per_hectare"
+  model_output_path: "models/opticrop_model.joblib"
+  preprocessor_output_path: "models/preprocessor.joblib"
+  metrics_output_path: "models/metrics.json"
+
+optimize:
+  bounds:
+    nitrogen: [0, 150]
+    phosphorus: [0, 100]
+    potassium: [0, 100]
+    fertilizer_amount: [0, 300]
+    irrigation_amount: [0, 600]
+  cost_per_unit:
+    nitrogen: 0.9
+    phosphorus: 1.1
+    potassium: 0.8
+    fertilizer_amount: 0.5
+    irrigation_amount: 0.05
+  crop_price_per_kg:
+    Wheat: 0.25
+    Rice: 0.30
+    Maize: 0.22
+    Cotton: 1.60
+    Sugarcane: 0.05
+  max_iter: 80
+  population_size: 25
